@@ -17,6 +17,7 @@
       let
         pkgs = import nixpkgs { inherit system; };
         deps = with pkgs; [
+          glibc
           openssl
         ];
       in

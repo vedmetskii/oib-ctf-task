@@ -1,14 +1,12 @@
 #include "stdlib.h"
 
 int check_password(unsigned char password[32]) {
-  unsigned char current_pass[32] = {
-      0xd9, 0x82, 0x55, 0x83, 0x5e, 0x0c, 0xec, 0xe9, 0xb5, 0xa7, 0x55,
-      0x3a, 0xaf, 0xd1, 0x69, 0xda, 0x63, 0x12, 0x89, 0xcb, 0x6b, 0x6f,
-      0x3d, 0x6a, 0xaf, 0xb1, 0x02, 0x08, 0x0c, 0xe6, 0xe7, 0x6e};
-  for (int i = 0; i < 32; i++) {
-    if (current_pass[i] != password[i]) {
-      return EXIT_FAILURE;
-    }
+  unsigned int state = 0x1F3A7C2E;
+  for (int i = 0; i < 32; ++i) {
+    state ^= (unsigned int)password[i] << ((i & 3) * 8);
+    state = (state << 7) | (state >> 25);  // rol
+    state ^= 0xDEADBEEF ^ (unsigned int)i;
   }
+  return state == 0x7A3B1C9E;
   return EXIT_SUCCESS;
 }

@@ -1,1 +1,1 @@
-int check_os();
+int check_os(void);

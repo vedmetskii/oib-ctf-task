@@ -9,6 +9,7 @@ int main(void) {
   // d98255835e0cece9b5a7553aafd169da631289cb6b6f3d6aafb102080ce6e76e
   if (check_os() != EXIT_SUCCESS) {
     print_err("А это не тот компьютер, доступ запрещён");
+    return EXIT_FAILURE;
   }
   char input[65];
   printf("Please write password: ");

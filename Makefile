@@ -2,7 +2,7 @@ PROJECT_NAME = kur
 
 CC = clang
 CFLAGS = -std=c11 -Werror -Wall -Wextra -pedantic-errors -Wconversion -Wsign-conversion
-LDFLAGS= -lm -lcrypto
+LDFLAGS= -lm -lcrypto -lc
 FILE_TYPE = c
 
 SOURCEDIR = ./src
