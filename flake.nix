@@ -38,7 +38,7 @@
         };
         packages = {
           default = pkgs.clangStdenv.mkDerivation (finalAttrs: {
-            pname = "ctf_task";
+            pname = "hack_me";
             version = "0.1.0";
 
             src = ./.;
@@ -54,7 +54,7 @@
             installPhase = ''
               runHook preInstall
               mkdir -p $out/bin
-              cp build/kur $out/bin/
+              cp build/hack_me $out/bin/
               runHook postInstall
             '';
           });

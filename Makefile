@@ -1,4 +1,4 @@
-PROJECT_NAME = kur
+PROJECT_NAME = hack_me
 
 CC = clang
 CFLAGS = -std=c11 -Werror -Wall -Wextra -pedantic-errors -Wconversion -Wsign-conversion
